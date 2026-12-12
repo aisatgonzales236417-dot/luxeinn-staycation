@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LuxeInn Staycation</title>
+</head>
+<body style="margin:0;padding:0;background:#f1e9da;font-family:Arial,Helvetica,sans-serif;color:#1d1b19;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1e9da;padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;">
+
+          <!-- Header with logo -->
+          <tr>
+            <td style="background:#1a1919;padding:22px 28px;">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="padding-right:14px;">
+                    <img src="https://luxeinn-staycation.luxeinn.workers.dev/logo.jpg" width="56" height="56" alt="LuxeInn logo" style="display:block;border-radius:12px;border:0;">
+                  </td>
+                  <td style="color:#ffffff;font-size:20px;font-weight:bold;font-family:Georgia,'Times New Roman',serif;">
+                    LuxeInn Staycation
+                    <div style="font-size:12px;font-weight:normal;color:#d4b06a;font-family:Arial,Helvetica,sans-serif;letter-spacing:1px;">Stay · Relax · Enjoy</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:28px;">
+              <p style="margin:0 0 14px;font-size:16px;">Hello {{guest_name}},</p>
+
+              <p style="margin:0 0 18px;">
+                <span style="display:inline-block;background:#f1e9da;color:#8f6516;font-weight:bold;font-size:13px;padding:6px 14px;border-radius:999px;">{{status}}</span>
+              </p>
+
+              <p style="margin:0 0 22px;font-size:15px;line-height:1.6;white-space:pre-line;">{{message}}</p>
+
+              <!-- Reservation details -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#faf6ee;border:1px solid #e7dfd0;border-radius:12px;">
+                <tr>
+                  <td style="padding:16px 18px;font-size:14px;line-height:1.8;">
+                    <strong>Reference:</strong> {{ref}}<br>
+                    <strong>Check-in:</strong> {{check_in}}<br>
+                    <strong>Check-out:</strong> {{check_out}}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background:#faf6ee;padding:18px 28px;font-size:12px;color:#5f5850;line-height:1.6;border-top:1px solid #e7dfd0;">
+              SMDC Hope Residences, San Agustin, Trece Martires, Cavite<br>
+              Call or text 0906 272 9071 · luxeinvilla@gmail.com
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
