@@ -80,7 +80,7 @@ export function sendInquiry(input) {
   return send({
     to_email: RESORT_EMAIL,
     reply_to: email,
-    guest_name: name,
+    guest_name: "LuxeInn team",
     ref: "Website inquiry",
     check_in: "-",
     check_out: "-",
@@ -98,7 +98,8 @@ async function send(params) {
         service_id: EMAILJS.serviceId,
         template_id: EMAILJS.templateId,
         user_id: EMAILJS.publicKey,
-        template_params: params
+        // reply_to: the guest for website inquiries, otherwise the resort's own address
+        template_params: Object.assign({ reply_to: RESORT_EMAIL }, params)
       })
     });
     if (!res.ok) console.warn("EmailJS:", res.status, await res.text());
