@@ -3,26 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Leave a review — LuxeInn Staycation</title>
-  <meta name="description" content="Share your LuxeInn Staycation experience.">
-  <link rel="icon" href="logo (2).jpg">
+  <title>Reserve — LuxeInn Staycation</title>
+  <link rel="icon" href="favicon.ico?v=3" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <meta name="description" content="Check availability and reserve your LuxeInn Staycation stay.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="app.css">
   <style>
-    .star-row { display: flex; gap: 4px; }
-    .star-btn {
-      font-size: 2.2rem; line-height: 1; padding: 2px 4px; background: none; border: 0;
-      cursor: pointer; color: #b9b3a3;
+    /* December rate cards */
+    .rate-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .rate-opt {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left;
+      padding: 14px 12px; border-radius: 12px; cursor: pointer; font: inherit; color: inherit;
+      background: #fff; border: 2px solid #d5dde8; transition: border-color .15s, background .15s;
     }
-    .star-btn.on { color: #e0a100; }
-    .star-btn:focus-visible { outline: 3px solid #08793f; border-radius: 6px; }
-    .star-row .star-btn { cursor: pointer !important; pointer-events: auto !important; position: relative; z-index: 1; color: #b9b3a3; }
-    .star-row .star-btn.on { color: #e0a100 !important; }
-    .char-count { font-size: .82rem; color: #5d6b7a; text-align: right; }
+    .rate-opt strong { font-size: .95rem; line-height: 1.25; }
+    .rate-opt .rate-amt { font: 700 1.3rem 'Playfair Display', Georgia, serif; line-height: 1.2; }
+    .rate-opt .rate-note { font-size: .78rem; opacity: .75; line-height: 1.3; }
+    .rate-opt:hover { border-color: #063b75; }
+    .rate-opt.active { border-color: #063b75; background: #eaf2fd; box-shadow: 0 0 0 2px rgba(6,59,117,.15); }
+
+    /* 3 to 4 pax: overnight or daycation */
+    .stay-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: .88rem; }
+    .stay-chip {
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .88rem; color: inherit;
+      background: #fff; border: 2px solid #d5dde8;
+    }
+    .stay-chip:hover { border-color: #063b75; }
+    .stay-chip.active { border-color: #063b75; background: #eaf2fd; font-weight: 600; }
+
+    @media (max-width: 560px) { .rate-opts { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body class="app">
@@ -35,80 +49,125 @@
       </a>
       <nav class="links">
         <a href="index.html">Home</a>
-        <a href="reserve.html">Reserve</a>
+        <a href="index.html#availability">Calendar</a>
+        <a href="#track">My reservation</a>
       </nav>
     </div>
   </header>
 
   <main class="app-main">
-    <div class="container" style="max-width:640px">
-      <h1>Leave a review</h1>
-      <p class="sub">Thank you for staying with us. Reviews are open to guests whose stay is completed. We read every one before it is published.</p>
+    <div class="container">
+      <h1>Reserve your stay</h1>
+      <p class="sub">Choose your dates, we check availability instantly. The condo is booked by one group at a time.</p>
 
-      <section class="panel" id="formPanel">
-        <form id="reviewForm" novalidate>
-          <div class="form-grid">
-            <div class="field">
-              <label for="ref">Reference code</label>
-              <input id="ref" type="text" placeholder="LX-XXXXXXXX-XXXXXXXXXXXX" autocapitalize="characters" autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="email">Email you booked with</label>
-              <input id="email" type="email" autocomplete="email">
-            </div>
-            <div class="field full">
-              <label for="name">Name to show</label>
-              <input id="name" type="text" maxlength="60" placeholder="First name and last initial, for example Maria S.">
-            </div>
-            <div class="field full">
-              <label id="ratingLabel">Your rating</label>
-              <input type="hidden" id="rating" value="0">
-              <div class="star-row" role="radiogroup" aria-labelledby="ratingLabel">
-                <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="1 star">★</button>
-                <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="2 stars">★</button>
-                <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="3 stars">★</button>
-                <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="4 stars">★</button>
-                <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+      <div class="grid-2">
+        <!-- BOOKING FORM -->
+        <section class="panel">
+          <h2>Reservation details</h2>
+          <form id="bookForm" novalidate>
+            <div class="form-grid">
+              <div class="field full" data-field="fullName">
+                <label for="fullName">Full name</label>
+                <input id="fullName" type="text" autocomplete="name" maxlength="80">
+                <div class="err"></div>
+              </div>
+              <div class="field" data-field="email">
+                <label for="email">Email</label>
+                <input id="email" type="email" autocomplete="email">
+                <div class="err"></div>
+              </div>
+              <div class="field" data-field="phone">
+                <label for="phone">Contact number</label>
+                <input id="phone" type="tel" autocomplete="tel" placeholder="09xx xxx xxxx">
+                <div class="err"></div>
+              </div>
+              <div class="field full" data-field="stayType">
+                <label>🎄 December Rates</label>
+                <input type="hidden" id="stayType" value="night">
+                <div class="rate-opts">
+                  <button type="button" class="rate-opt active" data-rate="night2">
+                    <strong>🌙 2 pax Overnight</strong>
+                    <span class="rate-amt">₱2,200</span>
+                    <span class="rate-note">22 hours</span>
+                  </button>
+                  <button type="button" class="rate-opt" data-rate="day2">
+                    <strong>☀️ 2 pax Daycation</strong>
+                    <span class="rate-amt">₱2,100</span>
+                    <span class="rate-note">8 to 12 hours</span>
+                  </button>
+                  <button type="button" class="rate-opt" data-rate="group">
+                    <strong>👥 3 to 4 pax</strong>
+                    <span class="rate-amt">₱2,900</span>
+                    <span class="rate-note">Overnight or daycation</span>
+                  </button>
+                </div>
+                <div class="stay-sub hidden" id="staySub">
+                  <span>For 3 to 4 pax, choose:</span>
+                  <button type="button" class="stay-chip active" data-type="night">🌙 Overnight</button>
+                  <button type="button" class="stay-chip" data-type="day">☀️ Daycation (8 to 12 hrs)</button>
+                </div>
+                <div class="err"></div>
+              </div>
+              <div class="field" data-field="checkIn">
+                <label for="checkIn" id="checkInLabel">Check-in date</label>
+                <input id="checkIn" type="date">
+                <div class="err"></div>
+              </div>
+              <div class="field" data-field="checkOut">
+                <label for="checkOut">Check-out date</label>
+                <input id="checkOut" type="date">
+                <div class="err"></div>
+              </div>
+              <div class="field" data-field="guests">
+                <label for="guests">Number of guests</label>
+                <input id="guests" type="number" min="1" max="6" value="2">
+                <small>Additional ₱500 per person beyond 4 guests.</small>
+                <div class="err"></div>
+              </div>
+              <div class="field" data-field="arrivalTime">
+                <label for="arrivalTime" id="arrivalLabel">Expected arrival time <small>(optional)</small></label>
+                <input id="arrivalTime" type="time">
+                <select id="dayHours" style="display:none;margin-bottom:8px"></select>
+                <select id="dayTime" style="display:none"></select>
+                <div class="err"></div>
               </div>
             </div>
-            <div class="field full">
-              <label for="comment">Your review</label>
-              <textarea id="comment" rows="5" maxlength="600" placeholder="What did you enjoy about your stay?"></textarea>
-              <div class="char-count"><span id="count">0</span> / 600</div>
-            </div>
-          </div>
-          <div id="msg" class="notice hidden" role="alert"></div>
-          <p style="margin-top:18px"><button type="submit" class="btn" id="sendBtn">Send review</button></p>
-        </form>
-      </section>
+            <p class="sub" id="timesNote" style="margin-top:8px"></p>
+            <div id="availMsg" class="notice info" role="status">Pick your check-in and check-out dates to check availability.</div>
+            <p class="summary" id="summary"></p>
+            <p style="margin-top:18px"><button type="submit" class="btn" id="submitBtn">Submit reservation</button></p>
+          </form>
+        </section>
 
-      <section class="panel hidden" id="thanksPanel" aria-live="polite">
-        <h2>Thank you!</h2>
-        <p>Your review was sent. It will appear on our website once the team has approved it.</p>
-        <p style="margin-top:16px"><a href="index.html" class="btn btn-ghost">Back to the website</a></p>
-      </section>
+        <div>
+          <!-- RESULT -->
+          <section class="panel hidden" id="resultPanel" aria-live="polite"></section>
+
+          <!-- TRACK -->
+          <section class="panel" id="track">
+            <h2>Track my reservation</h2>
+            <p class="sub" style="margin-bottom:14px">Enter your reference code and the email you used. Your QR code appears here once the reservation is confirmed.</p>
+            <form id="trackForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="tRef">Reference code</label>
+                  <input id="tRef" type="text" placeholder="LX-XXXXXXXX-XXXXXXXXXXXX" autocapitalize="characters">
+                </div>
+                <div class="field">
+                  <label for="tEmail">Email</label>
+                  <input id="tEmail" type="email">
+                </div>
+              </div>
+              <p style="margin-top:14px"><button type="submit" class="btn btn-ghost">Find reservation</button></p>
+            </form>
+            <div id="trackResult"></div>
+          </section>
+        </div>
+      </div>
     </div>
   </main>
 
-  <script>
-    // Star picker. Plain script, so it works even if the module below fails to load.
-    (function () {
-      var stars = Array.prototype.slice.call(document.querySelectorAll(".star-btn"));
-      var field = document.getElementById("rating");
-      function paint(n) {
-        stars.forEach(function (b, i) {
-          b.classList.toggle("on", i < n);
-          b.setAttribute("aria-checked", String(i + 1 === Number(field.value)));
-        });
-      }
-      stars.forEach(function (b, i) {
-        b.addEventListener("click", function () { field.value = String(i + 1); paint(i + 1); });
-        b.addEventListener("mouseenter", function () { paint(i + 1); });
-        b.addEventListener("mouseleave", function () { paint(Number(field.value)); });
-      });
-    })();
-  </script>
-  <script type="module" src="review.js"
-    onerror="var m=document.getElementById('msg');m.className='notice bad';m.textContent='The review form could not load. Please refresh the page. If this keeps happening, tell the resort.';"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script type="module" src="reserve.js"></script>
 </body>
 </html>
