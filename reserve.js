@@ -69,8 +69,7 @@ import { sendStatusEmail, notifyProof } from "./luxe-email.js";
   // Day use = 1 day only: check-out is automatic (check-in + 1) and locked.
   function applyStayType() {
     const day = $("stayType").value === "day";
-    document.querySelectorAll(".stay-opt").forEach(b =>
-      b.classList.toggle("active", b.dataset.type === $("stayType").value));
+    syncRateCards();
     const wrap = form.querySelector('[data-field="checkOut"]');
     $("checkOut").disabled = false;      // always enabled for Per night
     $("checkOut").readOnly = false;
@@ -129,12 +128,33 @@ import { sendStatusEmail, notifyProof } from "./luxe-email.js";
     refreshAvailability();
   });
   $("checkOut").addEventListener("change", refreshAvailability);
-  document.querySelectorAll(".stay-opt").forEach(b => b.addEventListener("click", () => {
+  // The three December rate cards: 2 pax Overnight, 2 pax Daycation, 3 to 4 pax.
+  // The card is worked out from the stay type and the number of guests, so both stay in sync.
+  function syncRateCards() {
+    const type = $("stayType").value === "day" ? "day" : "night";
+    const group = (Number($("guests").value) || 0) >= 3;
+    const active = group ? "group" : (type === "day" ? "day2" : "night2");
+    document.querySelectorAll(".rate-opt").forEach(b => b.classList.toggle("active", b.dataset.rate === active));
+    $("staySub").classList.toggle("hidden", !group);   // 3 to 4 pax: ask overnight or daycation
+    document.querySelectorAll(".stay-chip").forEach(b => b.classList.toggle("active", b.dataset.type === type));
+  }
+  document.querySelectorAll(".rate-opt").forEach(b => b.addEventListener("click", () => {
+    const r = b.dataset.rate;
+    if (r === "group") {
+      if ((Number($("guests").value) || 0) < 3) $("guests").value = 3;
+    } else {
+      $("stayType").value = r === "day2" ? "day" : "night";
+      if ((Number($("guests").value) || 0) > 2 || !$("guests").value) $("guests").value = 2;
+    }
+    applyStayType();
+    refreshAvailability();
+  }));
+  document.querySelectorAll(".stay-chip").forEach(b => b.addEventListener("click", () => {
     $("stayType").value = b.dataset.type;
     applyStayType();
     refreshAvailability();
   }));
-  $("guests").addEventListener("input", refreshAvailability);
+  $("guests").addEventListener("input", () => { syncRateCards(); refreshAvailability(); });
   $("dayHours").addEventListener("change", () => { fillDayTimes(); updateTimesNote(); });
   ["dayTime", "arrivalTime", "checkOut"].forEach(id => $(id).addEventListener("change", updateTimesNote));
 
